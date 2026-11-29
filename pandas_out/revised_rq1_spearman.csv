@@ -1,0 +1,7 @@
+,outcome,predictor,rho,p,ci_lo,ci_hi,p_holm
+0,resolution_hours_issue,ind_loc,0.128,0.0,0.083,0.173,0.0
+1,resolution_hours_issue,ind_files,0.105,0.0,0.056,0.151,0.0
+2,resolution_hours_issue,ind_hunks,0.126,0.0,0.081,0.17,0.0
+3,life_hours,ind_loc,0.364,0.0,0.324,0.403,0.0
+4,life_hours,ind_files,0.333,0.0,0.291,0.373,0.0
+5,life_hours,ind_hunks,0.365,0.0,0.323,0.406,0.0

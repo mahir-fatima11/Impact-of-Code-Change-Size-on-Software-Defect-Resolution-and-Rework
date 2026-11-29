@@ -1,0 +1,9 @@
+{
+  "bug_issues_closed": 3021,
+  "pairs_kept": 74,
+  "inducing_too_large": 42,
+  "fix_tangled_too_many_inducing": 6,
+  "fix_no_inducing_commit_found": 5,
+  "fix_too_large": 1,
+  "fixes_considered": 50
+}

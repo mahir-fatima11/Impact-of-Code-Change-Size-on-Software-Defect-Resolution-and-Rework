@@ -1,0 +1,5 @@
+test,n,pct_change_doubling,ci_lo,ci_hi,p,p_holm
+oldest inducer age ~ SUM of inducing LOC (original),1811,15.6,10.8,20.5,0.0,0.0
+oldest inducer age ~ LARGEST inducing commit,1811,14.3,9.6,19.1,0.0,0.0
+newest inducer age ~ its OWN size,1811,10.2,5.5,15.1,0.0,0.0
+newest inducer age ~ LARGEST inducing commit,1811,7.6,2.3,13.1,0.0044,0.0044

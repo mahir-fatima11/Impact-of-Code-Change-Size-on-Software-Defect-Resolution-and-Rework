@@ -1,0 +1,7 @@
+,outcome,size_metric,rho,p_naive,ci95_low,ci95_high
+0,resolution_hours_commit,loc_churn,0.087,3.4094460810842434e-08,0.057,0.12
+1,resolution_hours_commit,files_changed,0.026,0.10453772068299456,-0.006,0.056
+2,resolution_hours_commit,hunks,0.047,0.002898324192907368,0.017,0.08
+3,resolution_hours_issue,loc_churn,0.029,0.0659501943902384,-0.002,0.062
+4,resolution_hours_issue,files_changed,0.002,0.9183844339141675,-0.03,0.033
+5,resolution_hours_issue,hunks,0.031,0.049593437666168506,-0.002,0.064

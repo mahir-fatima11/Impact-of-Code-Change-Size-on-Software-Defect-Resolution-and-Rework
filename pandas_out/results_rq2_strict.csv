@@ -1,0 +1,7 @@
+,label,size_metric,n,events,rework_rate,p_cluster,odds_ratio_if_size_doubles,ci_low,ci_high
+0,rework_bugfix_14d,log_loc_churn,3941,142,0.036,0.2317,0.939,0.847,1.041
+1,rework_bugfix_14d,log_files_changed,3941,142,0.036,0.3598,0.922,0.775,1.097
+2,rework_bugfix_14d,log_hunks,3941,142,0.036,0.2646,0.932,0.824,1.055
+3,rework_bugfix_50d,log_loc_churn,3644,255,0.07,0.7713,0.988,0.907,1.075
+4,rework_bugfix_50d,log_files_changed,3644,255,0.07,0.5103,0.961,0.853,1.082
+5,rework_bugfix_50d,log_hunks,3644,255,0.07,0.688,0.983,0.905,1.068

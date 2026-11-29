@@ -1,0 +1,7 @@
+,outcome,predictor,n,coef,p,pct_change_doubling,ci_lo,ci_hi,p_holm
+0,log_issue_hours,log_ind_loc,1811,-0.046,0.3446,-3.1,-9.3,3.5,0.5217
+1,log_issue_hours,log_ind_files,1811,-0.131,0.0434,-8.7,-16.4,-0.3,0.1302
+2,log_issue_hours,log_ind_hunks,1811,-0.061,0.2609,-4.1,-10.9,3.2,0.5217
+3,log_life_hours,log_ind_loc,1811,0.209,0.0,15.6,10.8,20.5,0.0
+4,log_life_hours,log_ind_files,1811,0.146,0.0001,10.6,5.2,16.4,0.0004
+5,log_life_hours,log_ind_hunks,1811,0.189,0.0,14.0,9.1,19.1,0.0

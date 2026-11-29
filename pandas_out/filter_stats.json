@@ -1,0 +1,12 @@
+{
+  "bug_issues_closed": 8744,
+  "issues_without_closing_commit": 8027,
+  "pairs_kept": 1069,
+  "inducing_too_large": 303,
+  "fix_no_inducing_commit_found": 93,
+  "fix_tangled_too_many_inducing": 40,
+  "fix_not_in_main_history_or_merge": 3,
+  "fix_trivial_or_no_code": 3,
+  "fix_too_large": 4,
+  "fixes_considered": 702
+}

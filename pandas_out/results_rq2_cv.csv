@@ -1,0 +1,7 @@
+,label,model,AUC,precision,recall
+0,rework_line_14d,size only,0.508,0.172,0.531
+1,rework_line_14d,size + controls,0.676,0.254,0.632
+2,rework_line_14d,controls only,0.677,0.253,0.64
+3,rework_line_50d,size only,0.521,0.345,0.49
+4,rework_line_50d,size + controls,0.701,0.481,0.655
+5,rework_line_50d,controls only,0.7,0.48,0.655

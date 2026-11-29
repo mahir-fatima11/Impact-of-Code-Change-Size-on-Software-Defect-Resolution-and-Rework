@@ -1,0 +1,7 @@
+,outcome,predictor,n,HR_doubling,ci_lo,ci_hi,p,p_holm
+0,issue_time,log_ind_loc,1811,1.023,0.991,1.056,0.1692,0.3384
+1,issue_time,log_ind_files,1811,1.046,1.005,1.089,0.028,0.084
+2,issue_time,log_ind_hunks,1811,1.018,0.984,1.052,0.3071,0.3384
+3,bug_lifetime,log_ind_loc,1811,0.895,0.866,0.925,0.0,0.0
+4,bug_lifetime,log_ind_files,1811,0.946,0.905,0.989,0.0137,0.0546
+5,bug_lifetime,log_ind_hunks,1811,0.931,0.897,0.965,0.0001,0.0006

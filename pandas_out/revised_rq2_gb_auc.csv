@@ -1,0 +1,5 @@
+label,all,controls,fix size,inducing size
+rework_bugfix_14d,0.606,0.655,0.491,0.494
+rework_bugfix_50d,0.565,0.546,0.533,0.54
+rework_line_14d,0.69,0.649,0.689,0.571
+rework_line_50d,0.708,0.673,0.668,0.591
