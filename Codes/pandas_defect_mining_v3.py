@@ -195,10 +195,6 @@ def fetch_issues_via_prs(gh, repo, labels, out_path):
                 best[rec["number"]] = rec
     return list(best.values())
 
-
-# --------------------------------------------------------------------------- #
-# Local repo helpers
-# --------------------------------------------------------------------------- #
 def ensure_clone(repo, clone_dir):
     if not Path(clone_dir, ".git").exists():
         log(f"cloning {repo} (full history, this takes a while)")
@@ -206,8 +202,6 @@ def ensure_clone(repo, clone_dir):
 
 
 def build_index(repo_path):
-    """One fast pass over history: hash -> (committer_ts, author_email, set(files)).
-    Merge commits are excluded (pandas squash-merges, so real changes are non-merge commits)."""
     out = subprocess.run(
         ["git", "-C", str(repo_path), "log", "--no-merges", "--format=@%H|%ct|%ae", "--name-only"],
         capture_output=True, text=True, encoding="utf-8", errors="replace", check=True).stdout
@@ -222,13 +216,7 @@ def build_index(repo_path):
             idx[cur][2].add(line.strip())
     return idx
 
-
-# --------------------------------------------------------------------------- #
-# Stage 2: SZZ + noise filters
-# --------------------------------------------------------------------------- #
 class SZZ:
-    """Wraps PyDriller's SZZ. inducers(h) = commits that last modified the lines commit h changed.
-    Used twice: fix -> bug-inducing commits, and (reversed) later commit -> was it reworking the fix."""
 
     def __init__(self, git, cache_path):
         self.git, self.path = git, Path(cache_path)
@@ -282,12 +270,7 @@ def is_trivial_commit(commit):
     code_mods = [m for m in commit.modified_files if is_code(path_of(m))]
     return (not code_mods) or all(is_trivial_modification(m) for m in code_mods)
 
-
-# --------------------------------------------------------------------------- #
-# Stage 3: size metrics
-# --------------------------------------------------------------------------- #
 def size_metrics(commit):
-    """LOC added/deleted, files, hunks over all files, plus the same over code files only."""
     tot = Counter()
     code = Counter()
     for m in commit.modified_files:
@@ -300,17 +283,7 @@ def size_metrics(commit):
             d["hunks"] += hunks
     return tot, code
 
-
-# --------------------------------------------------------------------------- #
-# Stage 4: rework
-# --------------------------------------------------------------------------- #
 def compute_rework(fix_hash, fix_ts, fix_files, idx, times, order, szz, max_files, window_days, bugfix_set):
-    """Scan commits landing after the fix within the window that touch a file the fix changed.
-    File-level rework : a later commit merely touched the same file (very loose, for reference only).
-    Line-level rework : a later commit modified lines whose last modifier was the fix (via SZZ).
-    Bug-fix rework    : like line-level, but the later commit is itself a bug fix (it closed a Bug issue).
-                        This is the closest match to "a fix to the fix".
-    Returns (days_to_first_file, days_to_first_line, days_to_first_bugfix); None if none in window."""
     lo = bisect.bisect_right(times, fix_ts)
     hi = bisect.bisect_right(times, fix_ts + window_days * 86400)
     first_file = first_line = first_bf = None
