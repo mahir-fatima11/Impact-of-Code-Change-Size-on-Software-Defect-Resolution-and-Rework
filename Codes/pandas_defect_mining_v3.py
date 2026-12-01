@@ -1,31 +1,4 @@
 #!/usr/bin/env python3
-"""
-Stages 1-4 pipeline: code change size vs. defect resolution time and rework.
-
-Stage 1  Data collection   : GitHub API (bug-labelled closed issues + the commit that closed them)
-                             and a local clone of the repo (PyDriller / git).
-Stage 2  Bug identification: developer "Bug" labels -> fixing commit -> SZZ (PyDriller) -> bug-inducing
-                             commits, then noise filters (tangled, huge, trivial).
-Stage 3  Size metrics      : lines added/deleted, files, hunks of each bug-inducing commit.
-Stage 4  Outcomes          : resolution time (commit-based and issue-based) and rework within
-                             14 and 50 days (line-level and file-level).
-
-Setup:
-    pip install pydriller requests
-    export GITHUB_TOKEN=ghp_xxx        # strongly recommended (5,000 requests/hour instead of 60)
-
-Run:
-    python pandas_defect_mining.py --repo pandas-dev/pandas --clone-dir ./pandas --out-dir ./out
-    python pandas_defect_mining.py --max-fixes 50        # quick test run first
-
-Everything expensive is cached in --out-dir, so you can stop and re-run safely.
-
-Outputs (in --out-dir):
-    issues.jsonl       raw bug issues + closing commit (Stage 1)
-    szz_cache.json     SZZ results per commit (used for both bug-inducing and rework detection)
-    pairs.csv          final dataset: one row per (bug-inducing commit, bug-fix commit) pair
-    filter_stats.json  how many fixes/commits each filter removed (for your data-cleaning table)
-"""
 import argparse
 import ast
 import bisect
@@ -75,10 +48,6 @@ def is_code(path):
         return False
     return True
 
-
-# --------------------------------------------------------------------------- #
-# Stage 1: GitHub API
-# --------------------------------------------------------------------------- #
 class GitHub:
     def __init__(self, token):
         self.s = requests.Session()
