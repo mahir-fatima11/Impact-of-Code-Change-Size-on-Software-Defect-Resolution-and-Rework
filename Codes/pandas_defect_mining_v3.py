@@ -306,10 +306,6 @@ def compute_rework(fix_hash, fix_ts, fix_files, idx, times, order, szz, max_file
                 break
     return first_file, first_line, first_bf
 
-
-# --------------------------------------------------------------------------- #
-# Main
-# --------------------------------------------------------------------------- #
 def main():
     global EXCLUDE_TESTS
     ap = argparse.ArgumentParser()
@@ -334,7 +330,6 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     stats = Counter()
 
-    # ---- Stage 1 ----
     gh = GitHub(os.environ.get("GITHUB_TOKEN"))
     since = iso_to_ts(args.since + "T00:00:00Z") if args.since else None
     until = iso_to_ts(args.until + "T23:59:59Z") if args.until else None
@@ -356,7 +351,6 @@ def main():
     for h in order:
         author_ts[idx[h][1]].append(idx[h][0])
 
-    # group issues by the commit that fixed them
     fixes = defaultdict(list)
     for it in issues:
         if it["closing_commit"]:
@@ -426,19 +420,16 @@ def main():
                     "repo": args.repo,
                     "fix_hash": fix_hash,
                     "inducing_hash": h,
-                    # --- Stage 3: size (independent variables) ---
                     "loc_added": tot["added"], "loc_deleted": tot["deleted"],
                     "loc_churn": tot["added"] + tot["deleted"],
                     "files_changed": tot["files"], "hunks": tot["hunks"],
                     "code_loc_added": code["added"], "code_loc_deleted": code["deleted"],
                     "code_files_changed": code["files"], "code_hunks": code["hunks"],
-                    # --- Stage 4: RQ1 outcomes ---
                     "inducing_commit_ts": ts_to_iso(ind_ts), "fix_commit_ts": ts_to_iso(fix_ts),
                     "resolution_hours_commit": round((fix_ts - ind_ts) / 3600, 3),
                     "issue_number": issue["number"],
                     "issue_opened_at": issue["created_at"], "issue_closed_at": issue["closed_at"],
                     "resolution_hours_issue": round((i_closed - i_created) / 3600, 3),
-                    # --- Stage 4: RQ2 outcomes ---
                     "rework_line_14d": flag(f_line, sw), "rework_line_50d": flag(f_line, lw),
                     "rework_file_14d": flag(f_file, sw), "rework_file_50d": flag(f_file, lw),
                     "rework_bugfix_14d": flag(f_bf, sw), "rework_bugfix_50d": flag(f_bf, lw),
@@ -446,19 +437,17 @@ def main():
                     "days_to_first_bugfix_rework": None if f_bf is None else round(f_bf, 3),
                     "observable_14d": int(fix_ts + sw * 86400 <= end_ts),
                     "observable_50d": int(fix_ts + lw * 86400 <= end_ts),  # filter on this for rework_50d
-                    # --- link / fix info ---
                     "n_inducing_for_fix": len(inducers),
                     "n_issues_closed_by_fix": len(its),
                     "fix_files": ";".join(fix_files_all),
                     "fix_n_files": len(fix_files_all),
                     "fix_loc_added": fix_added, "fix_loc_deleted": fix_deleted,
-                    # --- controls ---
                     "inducing_author_prior_commits": bisect.bisect_left(author_ts[ind_author], ind_ts),
                     "inducing_module": top.most_common(1)[0][0] if top else "",
                     "inducing_year": datetime.fromtimestamp(ind_ts, tz=timezone.utc).year,
                 })
                 stats["pairs_kept"] += 1
-        except Exception as e:  # keep going; log what failed
+        except Exception as e:  
             stats["errors"] += 1
             log(f"error on fix {fix_hash[:10]}: {e!r}")
 
