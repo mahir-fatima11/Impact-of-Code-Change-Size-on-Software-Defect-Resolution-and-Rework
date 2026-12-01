@@ -2,7 +2,7 @@
 
 ## Topic
 
-This project studies whether the size of a code change affects how quickly a software defect is resolved and whether the fix later needs rework. The analysis uses the open-source `pandas-dev/pandas` repository as a real-world case study.
+This project studies whether the size of a code change affects how quickly a software defect is resolved and whether the fix later needs rework. The analysis uses the open-source [pandas-dev/pandas](https://github.com/pandas-dev/pandas) repository as a real-world case study.
 
 ## Problem Statement
 
