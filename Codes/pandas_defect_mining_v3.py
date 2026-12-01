@@ -106,8 +106,6 @@ class GitHub:
 
 
 def fetch_bug_issues(gh, repo, labels, since_ts, until_ts, out_path):
-    """Closed issues carrying the bug label, plus the commit that closed each one.
-    The 'closed' timeline event holds commit_id when a commit / merged PR closed the issue."""
     done = {}
     if out_path.exists():
         with open(out_path) as f:
@@ -159,9 +157,6 @@ query($owner:String!,$name:String!,$cursor:String){
 
 
 def fetch_issues_via_prs(gh, repo, labels, out_path):
-    """Merged PRs -> issues they close (closingIssuesReferences) -> keep issues carrying the bug label.
-    Far more complete than the issue-timeline 'closed' event, which is empty for most PR-closed issues.
-    Resumable: progress cursor is stored next to the output file."""
     owner, name = repo.split("/")
     cur_path = Path(str(out_path) + ".cursor")
     state = cur_path.read_text().strip() if cur_path.exists() else ""
